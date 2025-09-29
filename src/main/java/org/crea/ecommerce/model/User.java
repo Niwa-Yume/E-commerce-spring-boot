@@ -5,6 +5,8 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "users")
@@ -30,6 +32,12 @@ public class User {
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "user_favoris",
+               joinColumns = @JoinColumn(name = "user_id"),
+               inverseJoinColumns = @JoinColumn(name = "article_id"))
+    private Set<Article> favoris = new HashSet<>();
 
     // Constructeurs
     public User() {
@@ -58,4 +66,33 @@ public class User {
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public Set<Article> getFavoris() {
+        return favoris;
+    }
+
+    public void setFavoris(Set<Article> favoris) {
+        this.favoris = favoris;
+    }
+
+    // Méthodes utilitaires pour gérer les favoris
+    public void ajouterAuxFavoris(Article article) {
+        if (this.favoris == null) {
+            this.favoris = new HashSet<>();
+        }
+        this.favoris.add(article);
+    }
+
+    public void retirerDesFavoris(Article article) {
+        if (this.favoris != null) {
+            this.favoris.remove(article);
+        }
+    }
+
+    public boolean estEnFavori(Article article) {
+        if (this.favoris == null) {
+            return false;
+        }
+        return this.favoris.contains(article);
+    }
 }

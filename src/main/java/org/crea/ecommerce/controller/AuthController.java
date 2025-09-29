@@ -39,13 +39,12 @@ public class AuthController {
     @PostMapping("/signin")
     public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
         try {
-            Optional<User> userOptional = userService.findByUsername(loginRequest.getUsername());
+            User user = userService.findByUsername(loginRequest.getUsername());
 
-            if (userOptional.isEmpty()) {
+            if (user == null) {
                 return ResponseEntity.badRequest().body("Utilisateur non trouvé!");
             }
 
-            User user = userOptional.get();
 
             if (!userService.validatePassword(loginRequest.getPassword(), user.getPassword())) {
                 return ResponseEntity.badRequest().body("Mot de passe incorrect!");
