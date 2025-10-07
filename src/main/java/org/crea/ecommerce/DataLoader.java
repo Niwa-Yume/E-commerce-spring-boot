@@ -32,25 +32,27 @@ public class DataLoader implements CommandLineRunner {
             System.out.println("Utilisateur de test créé: testuser / password123");
         }
 
+        // Reset automatique des articles
+        articleRepository.deleteAll();
         // Créer les articles si aucun n'existe
         if (articleRepository.count() == 0) {
             articleRepository.save(new Article(
                 "Planche à découper classique",
                 "Planche en bois de hêtre, idéale pour toutes vos découpes.",
                 24.99,
-                "https://images.unsplash.com/photo-1519864600265-abb23847ef2c"
+                "/images/bambou-planche a découper.webp"
             ));
             articleRepository.save(new Article(
                 "Planche à découper avec rigole",
                 "Planche en chêne avec rigole pour jus, parfaite pour la viande.",
                 34.99,
-                "https://images.unsplash.com/photo-1504674900247-0877df9cc836"
+                "/images/avec rigole.jpg"
             ));
             articleRepository.save(new Article(
                 "Planche à découper design",
                 "Planche en noyer, finition huilée, look moderne.",
                 44.99,
-                "https://images.unsplash.com/photo-1464983953574-0892a716854b"
+                "/images/découper design.webp"
             ));
         }
     }
