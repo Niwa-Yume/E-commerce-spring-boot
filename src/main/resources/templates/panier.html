@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre Panier - BoisCraft</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container my-4">
+    <h1 class="mb-4"><i class="fas fa-shopping-cart me-2"></i>Votre Panier</h1>
+
+    <div th:if="${#lists.isEmpty(items)}" class="alert alert-info">
+        Votre panier est vide pour le moment.
+    </div>
+
+    <div th:unless="${#lists.isEmpty(items)}" class="row">
+        <div class="col-lg-8">
+            <div class="list-group mb-3">
+                <div class="list-group-item d-none d-md-flex fw-bold">
+                    <div class="col-6">Article</div>
+                    <div class="col-2 text-center">Prix</div>
+                    <div class="col-2 text-center">Quantité</div>
+                    <div class="col-2 text-end">Sous-total</div>
+                </div>
+
+                <div class="list-group-item d-flex align-items-center" th:each="item : ${items}">
+                    <div class="col-12 col-md-6 d-flex align-items-center">
+                        <img th:src="${item.article.imageUrl}" th:alt="${item.article.nom}" class="rounded me-3" style="width: 64px; height: 64px; object-fit: cover;">
+                        <div>
+                            <a th:href="@{/articles/{id}(id=${item.article.id})}" class="fw-semibold text-decoration-none" th:text="${item.article.nom}">Nom de l'article</a>
+                            <div class="text-muted small" th:text="${#strings.abbreviate(item.article.description, 80)}"></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-2 text-center mt-2 mt-md-0">
+                        <span th:text="${#numbers.formatDecimal(item.article.prix, 1, 2)}"></span> €
+                    </div>
+                    <div class="col-6 col-md-2 text-center mt-2 mt-md-0">
+                        <form th:action="@{/panier/modifier/{id}(id=${item.article.id})}" method="post" class="d-inline-flex">
+                            <input type="number" class="form-control form-control-sm me-2" name="quantite" th:value="${item.quantity}" min="1" style="width: 80px;">
+                            <button class="btn btn-sm btn-outline-primary" type="submit"><i class="fas fa-sync"></i></button>
+                        </form>
+                    </div>
+                    <div class="col-6 col-md-2 text-end mt-2 mt-md-0">
+                        <div class="fw-semibold"><span th:text="${#numbers.formatDecimal(item.subtotal, 1, 2)}"></span> €</div>
+                        <form th:action="@{/panier/supprimer/{id}(id=${item.article.id})}" method="post" class="mt-2">
+                            <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i> Retirer</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <form th:action="@{/panier/vider}" method="post">
+                <button type="submit" class="btn btn-outline-danger"><i class="fas fa-ban me-1"></i>Vider le panier</button>
+            </form>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Récapitulatif</h5>
+                    <p class="d-flex justify-content-between mb-2">
+                        <span>Articles</span>
+                        <span th:text="${totalQty}">0</span>
+                    </p>
+                    <hr>
+                    <p class="d-flex justify-content-between fs-5 fw-bold">
+                        <span>Total</span>
+                        <span><span th:text="${#numbers.formatDecimal(totalPrice, 1, 2)}"></span> €</span>
+                    </p>
+                    <button class="btn btn-success w-100" disabled>
+                        <i class="fas fa-credit-card me-2"></i>Payer (bientôt disponible)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+        <p>&copy; 2024 BoisCraft - Spécialiste des planches de coupe en bois</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

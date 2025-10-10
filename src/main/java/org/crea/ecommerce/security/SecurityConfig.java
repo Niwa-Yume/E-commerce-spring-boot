@@ -52,6 +52,7 @@ public class SecurityConfig {
                         // Pages publiques
                         .requestMatchers("/", "/home", "/index").permitAll()
                         .requestMatchers("/articles", "/articles/**").permitAll()
+                        .requestMatchers("/panier", "/panier/**").permitAll()
 
                         // Authentification
                         .requestMatchers("/auth/**").permitAll()

@@ -38,19 +38,26 @@
                 </div>
 
                 <div class="mb-4">
-                    <div class="row">
-                        <div class="col-6">
-                            <button class="btn btn-primary btn-lg w-100">
-                                <i class="fas fa-shopping-cart"></i> Ajouter au panier
-                            </button>
+                    <div class="row g-2 align-items-stretch">
+                        <div class="col-7">
+                            <form th:action="@{/panier/ajouter/{id}(id=${article.id})}" method="post" class="d-flex">
+                                <!-- Évite l'accès à #httpServletRequest en utilisant l'URL de détail -->
+                                <input type="hidden" name="redirect" th:value="@{/articles/{id}(id=${article.id})}" />
+                                <div class="input-group me-2" style="max-width: 160px;">
+                                    <span class="input-group-text">Qté</span>
+                                    <input type="number" class="form-control" name="quantite" value="1" min="1">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg flex-grow-1">
+                                    <i class="fas fa-shopping-cart"></i> Ajouter au panier
+                                </button>
+                            </form>
                         </div>
-                        <div class="col-6">
+                        <div class="col-5">
                             <!-- Bouton favoris dynamique -->
                             <button th:if="${isAuthenticated}"
                                     id="favorisBtn"
                                     class="btn btn-outline-danger btn-lg w-100"
-                                    th:onclick="'toggleFavoris(' + ${article.id} + ')'">
-                                <i id="favorisIcon" class="fas fa-heart"></i>
+                                    th:onclick="'toggleFavoris(' + ${article.id} + ')'"><i id="favorisIcon" class="fas fa-heart"></i>
                                 <span id="favorisText">Favoris</span>
                             </button>
 
